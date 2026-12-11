@@ -5,8 +5,8 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 export async function POST(req: NextRequest) {
   const _guard = guard(req);
   if (_guard) return _guard;
-  const { logs, tool } = await req.json();
-  if (!logs?.trim()) return NextResponse.json({ error: "Session log required" }, { status: 400 });
+  const { logs, tool } = (await req.json().catch(() => null)) ?? {};
+  if (typeof logs !== "string" || !logs.trim()) return NextResponse.json({ error: "Session log required" }, { status: 400 });
   const prompt = `You are a developer-productivity coach analyzing an AI coding-assistant session log (read-only, local-first). Tool: ${tool || "unknown"}.
 Session log:
 ${logs}
