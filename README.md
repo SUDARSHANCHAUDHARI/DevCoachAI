@@ -1,5 +1,7 @@
 # DevCoachAI
 
+**Project page:** https://devcoachai-ai.sudarshantechlabs.com
+
 Local-first analyzer for developer AI coding-assistant usage.
 
 ## Table of Contents
